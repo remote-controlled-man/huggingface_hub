@@ -254,6 +254,14 @@ vocab.json                   -
 
 Finally, you can also make a dry-run programmatically by passing `dry_run=True` to [`hf_hub_download`] and [`snapshot_download`]. It will return a [`DryRunFileInfo`] (respectively a list of [`DryRunFileInfo`]) with for each file, their commit hash, file name and file size, whether the file is cached and whether the file would be downloaded. In practice, the file will be downloaded if not cached or if `force_download=True` is passed.
 
+## Disk space warnings
+
+When the expected file size is known, `huggingface_hub` may warn that there is not enough free disk space before starting a
+download. By default, the download still proceeds because some filesystems report free space inaccurately.
+
+If an HTTP download fails with `OSError` and `errno.ENOSPC`, the filesystem ran out of space during the download. Free up
+space on the filesystem holding your cache or `local_dir`, or choose a different destination before retrying.
+
 ## Faster downloads
 
 Take advantage of faster downloads through `hf_xet`, the Python binding to the [`xet-core`](https://github.com/huggingface/xet-core) library that enables 
